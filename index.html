@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💌 Para Lia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+font-family:'Poppins', sans-serif;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* MENSAJE INICIAL */
+
+.mensajeInicial{
+position:absolute;
+font-size:28px;
+animation: parpadeo 2s infinite;
+}
+
+@keyframes parpadeo{
+0%,100%{opacity:1;}
+50%{opacity:0.3;}
+}
+
+/* SOBRE */
+
+.sobre{
+display:none;
+width:240px;
+height:150px;
+background:#ffc0cb;
+border-radius:15px;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-size:22px;
+cursor:pointer;
+position:absolute;
+animation: latido 1.5s infinite;
+box-shadow:0 0 25px rgba(255,192,203,0.8);
+color:black;
+}
+
+@keyframes latido{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+/* CONTENIDO FINAL */
+
+.contenido{
+display:none;
+height:100vh;
+width:100%;
+justify-content:center;
+align-items:center;
+background:url("fondo.webp") center/cover no-repeat;
+}
+
+/* CARTA */
+
+.card{
+background:rgba(0,0,0,0.6);
+padding:40px;
+border-radius:20px;
+width:420px;
+}
+
+/* ESTRELLAS */
+
+.star{
+position:absolute;
+animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(100vh); opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* PARTÍCULAS */
+
+.spark{
+position:absolute;
+color:#fff;
+animation: boom 1s forwards;
+}
+
+@keyframes boom{
+0%{transform:scale(0); opacity:1;}
+100%{transform:scale(3); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="mensajeInicial" id="msg">Tienes un mensaje… 💌</div>
+
+<div class="sobre" id="sobre" onclick="abrir()">
+💌  
+Para Lia
+</div>
+
+<div class="contenido" id="contenido">
+
+<div class="card">
+<h2>Feliz San Valentín 💘</h2>
+<p id="texto"></p>
+</div>
+
+<iframe id="musica" width="0" height="0"
+src="https://www.youtube.com/embed/2OEL4P1Rz04?autoplay=1&loop=1&playlist=2OEL4P1Rz04&mute=1"
+allow="autoplay"></iframe>
+
+</div>
+
+<script>
+
+// MOSTRAR SOBRE DESPUÉS
+setTimeout(()=>{
+document.getElementById("msg").style.display="none";
+document.getElementById("sobre").style.display="flex";
+},2500);
+
+// ABRIR CARTA
+function abrir(){
+
+explosion();
+
+document.getElementById("sobre").style.display="none";
+document.getElementById("contenido").style.display="flex";
+
+document.getElementById("musica").src =
+"https://www.youtube.com/embed/2OEL4P1Rz04?autoplay=1&loop=1&playlist=2OEL4P1Rz04";
+
+estrellas();
+maquinaEscribir();
+}
+
+// ESTRELLAS
+function estrellas(){
+setInterval(()=>{
+const star=document.createElement("div");
+star.className="star";
+star.innerHTML="💝";
+star.style.left=Math.random()*100+"vw";
+star.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(star);
+setTimeout(()=>{star.remove();},6000);
+},300);
+}
+
+// PARTÍCULAS
+function explosion(){
+for(let i=0;i<25;i++){
+const spark=document.createElement("div");
+spark.className="spark";
+spark.innerHTML="✨";
+spark.style.left="50%";
+spark.style.top="50%";
+document.body.appendChild(spark);
+setTimeout(()=>{spark.remove();},1000);
+}
+}
+
+// TEXTO MÁQUINA
+const mensaje = `Sé que llevamos poquito tiempo,
+pero desde que llegaste todo se siente más bonito.
+
+Me encanta hablar contigo,
+reír contigo
+y descubrir poco a poco lo especial que eres.
+
+No hace falta que haya pasado mucho
+para darme cuenta de lo mucho que te quiero 💖
+
+Gracias por llegar a mi vida,
+por tu forma de ser
+y por cada momento que hemos compartido.
+
+Feliz San Valentín, Lia 🌹
+Este es solo el comienzo de algo muy lindo.`;
+
+let i = 0;
+
+function maquinaEscribir(){
+if(i < mensaje.length){
+document.getElementById("texto").innerHTML += mensaje.charAt(i);
+i++;
+setTimeout(maquinaEscribir,35);
+}
+}
+
+</script>
+
+</body>
+</html>
